@@ -29,27 +29,44 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 <p>L’augurio è che presto, da sommelier, sia tu a consigliarli a noi.</p>
 <p class="f">Con affetto, Dave e io</p>
 </header>
+
 <h2>Che si beve?</h2>
-<div class="chips" id="t"></div><div class="chips" id="o"></div>
-<p id="n" class="m"></p><div id="list"></div>
+<div class="chips" id="t"></div>
+<div class="chips" id="o"></div>
+<p id="n" class="m"></p>
+<div id="list"></div>
+
 <h2>Le scoperte di Vale</h2>
 <input id="a" placeholder="Nome del vino" aria-label="Nome del vino">
 <input id="b" placeholder="Cantina, annata, prezzo" aria-label="Cantina, annata, prezzo">
-<select id="v" aria-label="Voto"><option>★★★★★</option><option>★★★★☆</option><option>★★★☆☆</option><option>★★☆☆☆</option><option>★☆☆☆☆</option></select>
+<select id="v" aria-label="Voto">
+<option>★★★★★</option>
+<option>★★★★☆</option>
+<option>★★★☆☆</option>
+<option>★★☆☆☆</option>
+<option>★☆☆☆☆</option>
+</select>
 <textarea id="d" rows="3" placeholder="Dove, con chi, con cosa" aria-label="Note"></textarea>
-<button class="main" id="add">Aggiungi vino</button> <button id="copy">Copia le mie scoperte</button>
-<p id="msg" class="m" role="status"></p><div id="mine"></div>
+<button class="main" id="add">Aggiungi vino</button>
+<button id="copy">Copia le mie scoperte</button>
+<p id="msg" class="m" role="status"></p>
+<div id="mine"></div>
 <p class="m">Le scoperte vengono salvate online. I prezzi sono indicativi.</p>
+
 </main>
+
 <script>
 const R='Emilia-Romagna',P='Sicilia, Pantelleria';
-const G=[['Rossi freschi','#b3304f',`Never Walk Alone|Leone Conti|${R}|€10,50|Romagna Sangiovese Superiore, 100% Sangiovese, affinato in acciaio. Fresco, fruttato e leggermente tannico. Indicato per primi piatti, salumi e carni alla griglia.
+
+const G=[
+['Rossi freschi','#b3304f',`Never Walk Alone|Leone Conti|${R}|€10,50|Romagna Sangiovese Superiore, 100% Sangiovese, affinato in acciaio. Fresco, fruttato e leggermente tannico. Indicato per primi piatti, salumi e carni alla griglia.
 Pis&Lov|Leone Conti|${R}|€16|Ravenna Rosso IGT a base di Merlot e Syrah, morbido, fruttato e speziato. Indicato per primi piatti con sughi di carne, arrosti, grigliate e formaggi di media stagionatura.
 Leggiolo|Calonga|${R}|€10,50|Sangiovese di Romagna Superiore, fresco e di buona struttura. Adatto a primi piatti della tradizione romagnola, salumi e carni.
 Ceregio|Zerbina|${R}|€10,30|Sangiovese di Romagna Superiore pensato per la pronta beva, con profumi di ciliegia e melagrana. Indicato per salumi, primi al ragù, carni bianche e grigliate.
 Crèpe|Ca' di Sopra|${R}|€11|Sangiovese in purezza della zona di Marzeno, fresco e minerale. Adatto a pasta al ragù, salumi, carni bianche e piatti di terra.
 Cupola|La Collina|${R}|€15|Assemblaggio di Merlot, Cabernet Sauvignon, Sangiovese e Petit Verdot, affinato in legno. Indicato con pasta e carne.
 San Lorenzo|Vigne di San Lorenzo|${R}|€15|Rosso a base di vitigni internazionali, morbido e strutturato. Adatto a carni arrosto, grigliate e piatti di terra.`],
+
 ['Rossi strutturati','#7d1d3f',`Notte Rossa, Primitivo di Manduria|Notte Rossa|Puglia|€9|Primitivo di Manduria morbido e intenso, con frutta matura, vaniglia e cacao. Indicato per ragù, arrosti, carni rosse e formaggi stagionati.
 Nero di Troia|Diomede|Puglia|€10|Nero di Troia in purezza, proveniente dalla Murgia. Rosso di buona struttura, indicato con carni rosse, arrosti e formaggi stagionati.
 Scipione|Diomede|Puglia|€16|Primitivo IGP Puglia, corposo e avvolgente, con frutta rossa matura. Indicato per carni robuste e piatti ricchi della cucina pugliese.
@@ -59,6 +76,7 @@ Cabernet|I Mandorli|Toscana|€30|Cabernet Sauvignon e Cabernet Franc, con frutt
 Cifra|Duemani|Toscana|€32|Cabernet Franc in purezza della Costa Toscana, affinato in cemento. Fresco, succoso e speziato. Indicato con carni arrosto e alla griglia e pasta al ragù.
 Marvia|Podere Panta Rei|Toscana|€30|Rosso Toscano da Sangiovese, Ciliegiolo e Colorino. Indicato con carni rosse, agnello, pollame e salumi.
 Il Ladro 2020|La Cocombola|Toscana|€36|Blend di Merlot, Cabernet Franc e Cabernet Sauvignon, affinato in legno. Strutturato e complesso, adatto a carni rosse, arrosti, brasati e formaggi stagionati.`],
+
 ['Riserve','#451020',`Torre di Ceparano|Zerbina|${R}|€14|Sangiovese di Romagna Superiore Riserva, affinato in barrique. Indicato con primi di carne, arrosti, carni rosse e formaggi stagionati.
 Michelangiolo|Calonga|${R}|€22|Sangiovese Superiore Riserva, affinato 12 mesi in barrique e ulteriormente in bottiglia. Indicato con carni rosse e selvaggina.
 Pietramora|Zerbina|${R}|€28|Sangiovese di Romagna Riserva della sottozona Marzeno, prodotto nelle annate ritenute migliori. Strutturato e longevo; indicato con arrosti, carni rosse, selvaggina e formaggi stagionati.
@@ -68,47 +86,278 @@ Conti Riserva|Leone Conti|${R}|???|Sangiovese Superiore Riserva 100%, affinato i
 Vigna del Generale|Fattoria Nicolucci|${R}|€31|Sangiovese di Romagna Superiore Riserva da Predappio Alta. Strutturato e adatto all'invecchiamento; indicato con brasati, arrosti, selvaggina e formaggi stagionati.
 Podere Ca' del Rosso|Ca' di Sopra|${R}|€26|Sangiovese della vigna omonima a Marzeno, con lunghe macerazioni e affinamento in tonneaux. Indicato con carni rosse, brasati, selvaggina e formaggi stagionati.
 Marzieno|Zerbina|${R}|€28|Rosso Ravenna IGT a base di Sangiovese con Cabernet Sauvignon, Merlot e Syrah. Strutturato e affinato in legno. Indicato con carni rosse, selvaggina, primi di carne e formaggi stagionati.`],
+
 ['Bianchi','#c9a43a',`Sora Luna|Basile|${P}|€15|Zibibbo in purezza, aromatico e mediterraneo. Indicato per aperitivo, antipasti di mare, pesce e crostacei.
 Codronchio|Monticino Rosso|${R}|€22,50|Albana da vendemmia tardiva con botrite, intensa e complessa. Adatta a pesce strutturato, crostacei, carni bianche, sushi e formaggi.
 Tergeno|Zerbina|${R}|€21|Bianco da Albana vendemmiata tardivamente e Chardonnay, con componente dolce e buona freschezza. Indicato con crostacei, foie gras, formaggi di capra ed erborinati.`],
+
 ['Bollicine','#8fa86a',`Alto Borgo Brut|Alto Borgo|Franciacorta|€12|Franciacorta Brut fresco e sapido. Indicato per aperitivo, crudi e crostacei, pesce, carni bianche, salumi e formaggi non troppo stagionati.
 Millesimato Brut|Altemasi|Trentino|€16|Trento DOC Metodo Classico da Chardonnay, affinato sui lieviti. Indicato per aperitivo, pesce, crostacei e piatti delicati.
 Cuvée Prestige|Ca' del Bosco|Franciacorta|€35|Franciacorta Extra Brut da Chardonnay, Pinot Bianco e Pinot Nero, affinato sui lieviti. Indicato per aperitivo, crudi di mare, crostacei, sushi, pesce e piatti delicati.`],
+
 ['Passiti','#c46f24',`Turbé, 50 cl|Salvatore Murana|${P}|€27|Passito da Moscato d'Alessandria, dolce e minerale, con note di dattero, arancia e zagara. Indicato per aperitivo, dessert agli agrumi, formaggi piccanti e fine pasto.
 Sentivento, 50 cl|Abraxas|${P}|€25|Passito di Zibibbo, dolce e aromatico, con note di agrumi, fiori, uva passa e fichi secchi. Indicato con formaggi stagionati, dolci alle mandorle e cioccolato.
 Ben Ryé, 37,5 cl|Donnafugata|${P}|€35|Passito di Zibibbo, molto aromatico, con albicocca, agrumi canditi, miele e frutta secca. Indicato con dessert, formaggi stagionati e come vino da meditazione.
 Martingana, 50 cl|Salvatore Murana|${P}|€62|Passito da Moscato d'Alessandria prodotto da vecchie vigne. Complesso e molto longevo. Indicato soprattutto per pasticceria secca e dopocena.
-Scacco Matto, 37,5 cl|Zerbina|${R}|€45|Albana passito con purezza della muffa nobile. Indicato con dessert, formaggi stagionati.`]];
-const O={Aperitivo:/aperitivo/i,Pesce:/pesce|crostacei|crudi|sushi/i,Carne:/carn|arrost|brasat|selvaggina|ragù|grigliat/i,Formaggi:/formaggi/i,'Dolce e dopocena':/dessert|dolci\b|pasticceria|dopocena|meditazione/i};
+Scacco Matto, 37,5 cl|Zerbina|${R}|€45|Albana passito con purezza della muffa nobile. Indicato con dessert, formaggi stagionati.`]
+];
+
+const O={
+Aperitivo:/aperitivo/i,
+Pesce:/pesce|crostacei|crudi|sushi/i,
+Carne:/carn|arrost|brasat|selvaggina|ragù|grigliat/i,
+Formaggi:/formaggi/i,
+'Dolce e dopocena':/dessert|dolci\b|pasticceria|dopocena|meditazione/i
+};
+
 const W=G.flatMap(([t,c,s])=>s.split('\n').map(r=>[t,c,...r.split('|')]));
 const $=i=>document.getElementById(i);
-const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
-const card=(name,meta,price,desc)=>{const a=el('article'),m=el('div','','m');m.append(el('span',meta),el('b',price));a.append(el('h3',name),m);if(desc)a.append(el('p',desc));return a};
+
+const el=(tag,txt,cls)=>{
+  const e=document.createElement(tag);
+  if(txt)e.textContent=txt;
+  if(cls)e.className=cls;
+  return e;
+};
+
+const card=(name,meta,price,desc)=>{
+  const a=el('article');
+  const m=el('div','','m');
+  m.append(el('span',meta),el('b',price));
+  a.append(el('h3',name),m);
+  if(desc)a.append(el('p',desc));
+  return a;
+};
+
 let type='',occ='';
-function chips(box,items,get,set){$(box).replaceChildren(...['',...items].map(v=>{const b=el('button',v||(box=='t'?'Tutti i tipi':'Ogni occasione'));b.setAttribute('aria-pressed',get()==v);b.onclick=()=>{set(v);draw()};return b}))}
-function draw(){chips('t',G.map(g=>g[0]),()=>type,v=>type=v);chips('o',Object.keys(O),()=>occ,v=>occ=v);
-const f=W.filter(w=>(!type||w[0]==type)&&(!occ||O[occ].test(w[6])));
-$('n').textContent=f.length?f.length+' vini':'Nessun vino con questi due filtri: prova a toglierne uno.';
-$('list').replaceChildren(...f.map(([t,c,n,k,r,p,d])=>{const a=card(n,k+', '+r,p,d);a.style.setProperty('--c',c);return a}))}
+
+function chips(box,items,get,set){
+  $(box).replaceChildren(...['',...items].map(v=>{
+    const b=el('button',v||(box=='t'?'Tutti i tipi':'Ogni occasione'));
+    b.setAttribute('aria-pressed',get()==v);
+    b.onclick=()=>{
+      set(v);
+      draw();
+    };
+    return b;
+  }));
+}
+
+function draw(){
+  chips('t',G.map(g=>g[0]),()=>type,v=>type=v);
+  chips('o',Object.keys(O),()=>occ,v=>occ=v);
+
+  const f=W.filter(w=>
+    (!type||w[0]==type)&&
+    (!occ||O[occ].test(w[6]))
+  );
+
+  $('n').textContent=f.length
+    ?f.length+' vini'
+    :'Nessun vino con questi due filtri: prova a toglierne uno.';
+
+  $('list').replaceChildren(
+    ...f.map(([t,c,n,k,r,p,d])=>{
+      const a=card(n,k+', '+r,p,d);
+      a.style.setProperty('--c',c);
+      return a;
+    })
+  );
+}
+
 const API='https://cantina-di-vale-api.rmjwmm7dtk.workers.dev/scoperte';
+
 let mine=[],loaded=false;
-async function api(opt){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
-try{const r=await fetch(API,{...opt,signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
-const stars=v=>{const n=Math.min(5,Math.max(0,Math.round(+v)||0));return n?'★'.repeat(n)+'☆'.repeat(5-n):''};
+
+async function api(opt){
+  const c=new AbortController();
+  const t=setTimeout(()=>c.abort(),15000);
+
+  try{
+    const r=await fetch(API,{
+      ...opt,
+      signal:c.signal,
+      cache:'no-store'
+    });
+
+    if(!r.ok)throw new Error(r.status);
+
+    return await r.json();
+  }finally{
+    clearTimeout(t);
+  }
+}
+
+const stars=v=>{
+  const n=Math.min(5,Math.max(0,Math.round(+v)||0));
+  return n?'★'.repeat(n)+'☆'.repeat(5-n):'';
+};
+
 const info=x=>[x.cantina,x.annata,x.prezzo].filter(Boolean).join(', ');
-function drawMine(){$('mine').replaceChildren(...mine.map(x=>card(x.nome,info(x),stars(x.voto),x.nota)))}
-async function load(){const d=await api();const l=Array.isArray(d)?d:d.scoperte||d.results||d.data;if(!Array.isArray(l))throw new Error('formato');
-mine=l.slice().sort((x,y)=>(y.id||0)-(x.id||0));loaded=true;drawMine()}
-$('add').onclick=async()=>{const nome=$('a').value.trim();if(!nome){$('msg').textContent='Scrivi il nome del vino.';return}
-const x={nome,cantina:$('b').value.trim(),annata:'',prezzo:'',voto:$('v').value.split('★').length-1,nota:$('d').value.trim()};
-$('add').disabled=true;$('msg').textContent='Salvataggio in corso…';let id;
-try{const r=await api({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)});id=r.id}
-catch(e){$('msg').textContent='Non riesco a confermare il salvataggio: il database non risponde. Il testo è ancora qui. Prima di riprovare, ricarica la pagina e controlla se il vino c’è già.';$('add').disabled=false;return}
-['a','b','d'].forEach(i=>$(i).value='');$('msg').textContent='Vino aggiunto.';
-try{await load()}catch(e){mine.unshift({id,...x});drawMine()}
-$('add').disabled=false};
-$('copy').onclick=async()=>{if(!mine.length){$('msg').textContent=loaded?'Non ci sono ancora scoperte da copiare.':'Le scoperte non sono state caricate: ricarica la pagina.';return}
-try{await navigator.clipboard.writeText(mine.map(x=>[x.nome,info(x),stars(x.voto),x.nota].filter(Boolean).join(' | ')).join('\n'));$('msg').textContent='Copiate. Incollale in Note.'}catch(e){$('msg').textContent='Copia non riuscita: seleziona il testo qui sotto.'}};
-draw();$('msg').textContent='Carico le scoperte…';
-load().then(()=>{if($('msg').textContent=='Carico le scoperte…')$('msg').textContent=''}).catch(()=>{$('msg').textContent='Non riesco a raggiungere il database: le scoperte salvate non sono visibili ora. Controlla la connessione e ricarica la pagina.'});
-</script></body></html>
+
+function drawMine(){
+  $('mine').replaceChildren(
+    ...mine.map(x=>{
+      const a=card(
+        x.nome,
+        info(x),
+        stars(x.voto),
+        x.nota
+      );
+
+      const del=el('button','Elimina','del');
+
+      del.onclick=async()=>{
+        if(!confirm('Confermi di voler eliminare questa scoperta?')){
+          return;
+        }
+
+        del.disabled=true;
+        del.textContent='Eliminazione…';
+        $('msg').textContent='Eliminazione in corso…';
+
+        try{
+          const r=await fetch(
+            `${API}/${encodeURIComponent(x.id)}`,
+            {
+              method:'DELETE',
+              cache:'no-store'
+            }
+          );
+
+          if(!r.ok){
+            let details='';
+            try{
+              const data=await r.json();
+              details=data.error||'';
+            }catch(e){}
+
+            throw new Error(details||r.status);
+          }
+
+          mine=mine.filter(item=>item.id!==x.id);
+          drawMine();
+          $('msg').textContent='Scoperta eliminata.';
+        }catch(e){
+          del.disabled=false;
+          del.textContent='Elimina';
+          $('msg').textContent='Non riesco a eliminare la scoperta. Controlla la connessione e riprova.';
+        }
+      };
+
+      a.append(del);
+      return a;
+    })
+  );
+}
+
+async function load(){
+  const d=await api();
+
+  const l=Array.isArray(d)
+    ?d
+    :d.scoperte||d.results||d.data;
+
+  if(!Array.isArray(l))throw new Error('formato');
+
+  mine=l.slice().sort(
+    (x,y)=>(y.id||0)-(x.id||0)
+  );
+
+  loaded=true;
+  drawMine();
+}
+
+$('add').onclick=async()=>{
+  const nome=$('a').value.trim();
+
+  if(!nome){
+    $('msg').textContent='Scrivi il nome del vino.';
+    return;
+  }
+
+  const x={
+    nome,
+    cantina:$('b').value.trim(),
+    annata:'',
+    prezzo:'',
+    voto:$('v').value.split('★').length-1,
+    nota:$('d').value.trim()
+  };
+
+  $('add').disabled=true;
+  $('msg').textContent='Salvataggio in corso…';
+
+  let id;
+
+  try{
+    const r=await api({
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify(x)
+    });
+
+    id=r.id;
+  }catch(e){
+    $('msg').textContent='Non riesco a confermare il salvataggio: il database non risponde. Il testo è ancora qui. Prima di riprovare, ricarica la pagina e controlla se il vino c’è già.';
+    $('add').disabled=false;
+    return;
+  }
+
+  ['a','b','d'].forEach(i=>$(i).value='');
+
+  $('msg').textContent='Vino aggiunto.';
+
+  try{
+    await load();
+  }catch(e){
+    mine.unshift({
+      id,
+      ...x
+    });
+    drawMine();
+  }
+
+  $('add').disabled=false;
+};
+
+$('copy').onclick=async()=>{
+  if(!mine.length){
+    $('msg').textContent=loaded
+      ?'Non ci sono ancora scoperte da copiare.'
+      :'Le scoperte non sono state caricate: ricarica la pagina.';
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(
+      mine.map(x=>
+        [x.nome,info(x),stars(x.voto),x.nota]
+          .filter(Boolean)
+          .join(' | ')
+      ).join('\n')
+    );
+
+    $('msg').textContent='Copiate. Incollale in Note.';
+  }catch(e){
+    $('msg').textContent='Copia non riuscita: seleziona il testo qui sotto.';
+  }
+};
+
+draw();
+$('msg').textContent='Carico le scoperte…';
+
+load()
+  .then(()=>{
+    if($('msg').textContent=='Carico le scoperte…'){
+      $('msg').textContent='';
+    }
+  })
+  .catch(()=>{
+    $('msg').textContent='Non riesco a raggiungere il database: le scoperte salvate non sono visibili ora. Controlla la connessione e ricarica la pagina.';
+  });
+</script>
+
+</body></html>
