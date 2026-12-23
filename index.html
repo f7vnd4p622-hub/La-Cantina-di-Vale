@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La cantina di Vale</title>
+<meta name="claude:search" content="Una carta dei vini personale in italiano, da sfogliare sul telefono. Si filtrano i vini per tipo e occasione e si annotano le proprie scoperte.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9ede6;--card:#fbfcf9;--ink:#20261f;--soft:#566052;--vino:#6d1832;--line:#c5cdbf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#18201a;--card:#222b24;--ink:#eef1ea;--soft:#adb8a8;--vino:#e59aac;--line:#3b463d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18201a;--card:#222b24;--ink:#eef1ea;--soft:#adb8a8;--vino:#e59aac;--line:#3b463d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Karla,system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+.cover{background:#5c132a;color:#f8eee6;border-radius:200px 200px 6px 6px;padding:70px 26px 30px;text-align:center}
+.cover h1{font-size:3rem;margin-bottom:22px}.cover p{margin:0 0 12px}.cover .f{font:italic 500 1.25rem 'Bodoni Moda',serif}
+h2{font-size:1.9rem;margin:36px 0 12px;color:var(--vino)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:30px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true],.main{background:#6d1832;border-color:#6d1832;color:#fff}
+article{background:var(--card);border-left:6px solid var(--c,#6d1832);border-radius:4px;padding:14px 16px;margin:10px 0}
+h3{font-size:1.3rem}article p{margin:6px 0 0}.m{color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:10px}.m b{color:var(--ink);white-space:nowrap}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;margin:4px 0}
+.del{font-size:.8rem;padding:4px 10px;margin-top:8px}
+</style></head><body><main>
+<header class="cover">
+<h1>La cantina<br>di Vale</h1>
+<p class="f">Cara Vale,</p>
+<p>tutto è partito da un consiglio di Dave: un vino che hai cercato, ritrovato e riproposto in tante occasioni. Così abbiamo pensato di dartene qualcuno in più, con un po’ di ordine, per trovare quello giusto ogni volta.</p>
+<p>L’augurio è che presto, da sommelier, sia tu a consigliarli a noi.</p>
+<p class="f">Con affetto, Dave e io</p>
+</header>
+<h2>Che si beve?</h2>
+<div class="chips" id="t"></div><div class="chips" id="o"></div>
+<p id="n" class="m"></p><div id="list"></div>
+<h2>Le scoperte di Vale</h2>
+<input id="a" placeholder="Nome del vino" aria-label="Nome del vino">
+<input id="b" placeholder="Cantina, annata, prezzo" aria-label="Cantina, annata, prezzo">
+<select id="v" aria-label="Voto"><option>★★★★★</option><option>★★★★☆</option><option>★★★☆☆</option><option>★★☆☆☆</option><option>★☆☆☆☆</option></select>
+<textarea id="d" rows="3" placeholder="Dove, con chi, con cosa" aria-label="Note"></textarea>
+<button class="main" id="add">Aggiungi vino</button> <button id="copy">Copia le mie scoperte</button>
+<p id="msg" class="m" role="status"></p><div id="mine"></div>
+<p class="m">Le scoperte restano salvate solo in questo browser. Ogni tanto copiale in Note per non perderle. I prezzi sono indicativi.</p>
+</main>
+<script>
+const R='Emilia-Romagna',P='Sicilia, Pantelleria';
+const G=[['Rossi freschi','#b3304f',`Never Walk Alone|Leone Conti|${R}|€10,50|Romagna Sangiovese Superiore, 100% Sangiovese, affinato in acciaio. Fresco, fruttato e leggermente tannico. Indicato per primi piatti, salumi e carni alla griglia.
+Pis&Lov|Leone Conti|${R}|€16|Ravenna Rosso IGT a base di Merlot e Syrah, morbido, fruttato e speziato. Indicato per primi piatti con sughi di carne, arrosti, grigliate e formaggi di media stagionatura.
+Leggiolo|Calonga|${R}|€10,50|Sangiovese di Romagna Superiore, fresco e di buona struttura. Adatto a primi piatti della tradizione romagnola, salumi e carni.
+Ceregio|Zerbina|${R}|€10,30|Sangiovese di Romagna Superiore pensato per la pronta beva, con profumi di ciliegia e melagrana. Indicato per salumi, primi al ragù, carni bianche e grigliate.
+Crèpe|Ca' di Sopra|${R}|€11|Sangiovese in purezza della zona di Marzeno, fresco e minerale. Adatto a pasta al ragù, salumi, carni bianche e piatti di terra.
+Cupola|La Collina|${R}|€15|Assemblaggio di Merlot, Cabernet Sauvignon, Sangiovese e Petit Verdot, affinato in legno. Indicato con pasta e carne.
+San Lorenzo|Vigne di San Lorenzo|${R}|€15|Rosso a base di vitigni internazionali, morbido e strutturato. Adatto a carni arrosto, grigliate e piatti di terra.`],
+['Rossi strutturati','#7d1d3f',`Notte Rossa, Primitivo di Manduria|Notte Rossa|Puglia|€9|Primitivo di Manduria morbido e intenso, con frutta matura, vaniglia e cacao. Indicato per ragù, arrosti, carni rosse e formaggi stagionati.
+Nero di Troia|Diomede|Puglia|€10|Nero di Troia in purezza, proveniente dalla Murgia. Rosso di buona struttura, indicato con carni rosse, arrosti e formaggi stagionati.
+Scipione|Diomede|Puglia|€16|Primitivo IGP Puglia, corposo e avvolgente, con frutta rossa matura. Indicato per carni robuste e piatti ricchi della cucina pugliese.
+Ronchedone|Ca' dei Frati|Lombardia|€19|Rosso strutturato da Marzemino, Sangiovese e Cabernet. Ricco e speziato. Indicato con carni rosse, selvaggina, primi importanti e formaggi stagionati.
+Schioppettino|Bressan|Friuli-Venezia Giulia|€54|Schioppettino di Prepotto, speziato e strutturato, con note di frutti di bosco e sottobosco. Adatto a selvaggina, brasati e formaggi stagionati.
+Cabernet|I Mandorli|Toscana|€30|Cabernet Sauvignon e Cabernet Franc, con frutti di bosco, spezie ed erbe mediterranee. Indicato con arrosti, carni rosse, selvaggina e formaggi stagionati.
+Cifra|Duemani|Toscana|€32|Cabernet Franc in purezza della Costa Toscana, affinato in cemento. Fresco, succoso e speziato. Indicato con carni arrosto e alla griglia e pasta al ragù.
+Marvia|Podere Panta Rei|Toscana|€30|Rosso Toscano da Sangiovese, Ciliegiolo e Colorino. Indicato con carni rosse, agnello, pollame e salumi.
+Il Ladro 2020|La Cocombola|Toscana|€36|Blend di Merlot, Cabernet Franc e Cabernet Sauvignon, affinato in legno. Strutturato e complesso, adatto a carni rosse, arrosti, brasati e formaggi stagionati.`],
+['Riserve','#451020',`Torre di Ceparano|Zerbina|${R}|€14|Sangiovese di Romagna Superiore Riserva, affinato in barrique. Indicato con primi di carne, arrosti, carni rosse e formaggi stagionati.
+Michelangiolo|Calonga|${R}|€22|Sangiovese Superiore Riserva, affinato 12 mesi in barrique e ulteriormente in bottiglia. Indicato con carni rosse e selvaggina.
+Pietramora|Zerbina|${R}|€28|Sangiovese di Romagna Riserva della sottozona Marzeno, prodotto nelle annate ritenute migliori. Strutturato e longevo; indicato con arrosti, carni rosse, selvaggina e formaggi stagionati.
+Remel|Ca' di Sopra|${R}|€17,50|Sangiovese, Cabernet Sauvignon e Merlot, affinati 12 mesi in barrique. Rosso corposo e complesso, adatto a primi con sughi di carne, arrosti e carni rosse.
+Domus Caia|Ferrucci|${R}|€22|Sangiovese di Romagna Riserva, affinato almeno 24 mesi in barrique. Strutturato, con note di ciliegia, prugna e spezie. Indicato per carni rosse, arrosti, brasati e piatti importanti.
+Conti Riserva|Leone Conti|${R}|???|Sangiovese Superiore Riserva 100%, affinato in barrique. Indicato con carni rosse, selvaggina e formaggi stagionati.
+Vigna del Generale|Fattoria Nicolucci|${R}|€31|Sangiovese di Romagna Superiore Riserva da Predappio Alta. Strutturato e adatto all'invecchiamento; indicato con brasati, arrosti, selvaggina e formaggi stagionati.
+Podere Ca' del Rosso|Ca' di Sopra|${R}|€26|Sangiovese della vigna omonima a Marzeno, con lunghe macerazioni e affinamento in tonneaux. Indicato con carni rosse, brasati, selvaggina e formaggi stagionati.
+Marzieno|Zerbina|${R}|€28|Rosso Ravenna IGT a base di Sangiovese con Cabernet Sauvignon, Merlot e Syrah. Strutturato e affinato in legno. Indicato con carni rosse, selvaggina, primi di carne e formaggi stagionati.`],
+['Bianchi','#c9a43a',`Sora Luna|Basile|${P}|€15|Zibibbo in purezza, aromatico e mediterraneo. Indicato per aperitivo, antipasti di mare, pesce e crostacei.
+Codronchio|Monticino Rosso|${R}|€22,50|Albana da vendemmia tardiva con botrite, intensa e complessa. Adatta a pesce strutturato, crostacei, carni bianche, sushi e formaggi.
+Tergeno|Zerbina|${R}|€21|Bianco da Albana vendemmiata tardivamente e Chardonnay, con componente dolce e buona freschezza. Indicato con crostacei, foie gras, formaggi di capra ed erborinati.`],
+['Bollicine','#8fa86a',`Alto Borgo Brut|Alto Borgo|Franciacorta|€12|Franciacorta Brut fresco e sapido. Indicato per aperitivo, crudi e crostacei, pesce, carni bianche, salumi e formaggi non troppo stagionati.
+Millesimato Brut|Altemasi|Trentino|€16|Trento DOC Metodo Classico da Chardonnay, affinato sui lieviti. Indicato per aperitivo, pesce, crostacei e piatti delicati.
+Cuvée Prestige|Ca' del Bosco|Franciacorta|€35|Franciacorta Extra Brut da Chardonnay, Pinot Bianco e Pinot Nero, affinato sui lieviti. Indicato per aperitivo, crudi di mare, crostacei, sushi, pesce e piatti delicati.`],
+['Passiti','#c46f24',`Turbé, 50 cl|Salvatore Murana|${P}|€27|Passito da Moscato d'Alessandria, dolce e minerale, con note di dattero, arancia e zagara. Indicato per aperitivo, dessert agli agrumi, formaggi piccanti e fine pasto.
+Sentivento, 50 cl|Abraxas|${P}|€25|Passito di Zibibbo, dolce e aromatico, con note di agrumi, fiori, uva passa e fichi secchi. Indicato con formaggi stagionati, dolci alle mandorle e cioccolato.
+Ben Ryé, 37,5 cl|Donnafugata|${P}|€35|Passito di Zibibbo, molto aromatico, con albicocca, agrumi canditi, miele e frutta secca. Indicato con dessert, formaggi stagionati e come vino da meditazione.
+Martingana, 50 cl|Salvatore Murana|${P}|€62|Passito da Moscato d'Alessandria prodotto da vecchie vigne. Complesso e molto longevo. Indicato soprattutto per pasticceria secca e dopocena.
+Scacco Matto, 37,5 cl|Zerbina|${R}|€45|Albana passito con purezza della muffa nobile. Indicato con dessert, formaggi stagionati.`]];
+const O={Aperitivo:/aperitivo/i,Pesce:/pesce|crostacei|crudi|sushi/i,Carne:/carn|arrost|brasat|selvaggina|ragù|grigliat/i,Formaggi:/formaggi/i,'Dolce e dopocena':/dessert|dolci\b|pasticceria|dopocena|meditazione/i};
+const W=G.flatMap(([t,c,s])=>s.split('\n').map(r=>[t,c,...r.split('|')]));
+const $=i=>document.getElementById(i);
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
+const card=(name,meta,price,desc)=>{const a=el('article'),m=el('div','','m');m.append(el('span',meta),el('b',price));a.append(el('h3',name),m);if(desc)a.append(el('p',desc));return a};
+let type='',occ='';
+function chips(box,items,get,set){$(box).replaceChildren(...['',...items].map(v=>{const b=el('button',v||(box=='t'?'Tutti i tipi':'Ogni occasione'));b.setAttribute('aria-pressed',get()==v);b.onclick=()=>{set(v);draw()};return b}))}
+function draw(){chips('t',G.map(g=>g[0]),()=>type,v=>type=v);chips('o',Object.keys(O),()=>occ,v=>occ=v);
+const f=W.filter(w=>(!type||w[0]==type)&&(!occ||O[occ].test(w[6])));
+$('n').textContent=f.length?f.length+' vini':'Nessun vino con questi due filtri: prova a toglierne uno.';
+$('list').replaceChildren(...f.map(([t,c,n,k,r,p,d])=>{const a=card(n,k+', '+r,p,d);a.style.setProperty('--c',c);return a}))}
+let mine=[];try{mine=JSON.parse(localStorage.getItem('scoperte'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('scoperte',JSON.stringify(mine));return true}catch(e){return false}};
+function drawMine(){$('mine').replaceChildren(...mine.map((x,i)=>{const a=card(x.a,x.b,x.v,x.d),b=el('button','Elimina','del');b.onclick=()=>{if(b.textContent=='Elimina'){b.textContent='Tocca ancora per eliminare';return}mine.splice(i,1);save();drawMine()};a.append(b);return a}))}
+$('add').onclick=()=>{const a=$('a').value.trim();if(!a){$('msg').textContent='Scrivi il nome del vino.';return}
+mine.unshift({a,b:$('b').value,v:$('v').value,d:$('d').value});$('msg').textContent=save()?'Vino aggiunto.':'Non riesco a salvare: copia le scoperte in Note.';['a','b','d'].forEach(i=>$(i).value='');drawMine()};
+$('copy').onclick=async()=>{if(!mine.length){$('msg').textContent='Non ci sono ancora scoperte da copiare.';return}
+try{await navigator.clipboard.writeText(mine.map(x=>[x.a,x.b,x.v,x.d].filter(Boolean).join(' | ')).join('\n'));$('msg').textContent='Copiate. Incollale in Note.'}catch(e){$('msg').textContent='Copia non riuscita: seleziona il testo qui sotto.'}};
+draw();drawMine();
+</script></body></html>
